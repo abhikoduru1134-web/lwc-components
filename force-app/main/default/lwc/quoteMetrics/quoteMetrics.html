@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title="Quote Metrics (Synthetic Demo)" icon-name="standard:quotes">
+        <div class="slds-p-around_medium">
+            <template if:true={metrics}>
+                <dl class="slds-dl_horizontal">
+                    <dt class="slds-dl_horizontal__label">Sites</dt>
+                    <dd class="slds-dl_horizontal__detail">{metrics.siteCount}</dd>
+                    <dt class="slds-dl_horizontal__label">Total Visits</dt>
+                    <dd class="slds-dl_horizontal__detail">{metrics.totalVisits}</dd>
+                    <dt class="slds-dl_horizontal__label">Enrolled</dt>
+                    <dd class="slds-dl_horizontal__detail">{metrics.enrolledCount}</dd>
+                    <dt class="slds-dl_horizontal__label">Estimated Cost</dt>
+                    <dd class="slds-dl_horizontal__detail">{formattedCost}</dd>
+                </dl>
+                <p class="slds-m-top_small slds-text-body_small">{metrics.note}</p>
+            </template>
+            <template if:true={error}>
+                <p class="slds-text-color_error">Metrics unavailable. Validate quote inputs manually.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

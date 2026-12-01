@@ -1,0 +1,26 @@
+<template>
+    <lightning-card title="Possible Duplicates" icon-name="standard:lead">
+        <div class="slds-p-around_medium">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Checking for duplicates" size="small"></lightning-spinner>
+            </template>
+            <template if:true={error}>
+                <p class="slds-text-color_error">Could not check for duplicates. You can still work this lead.</p>
+            </template>
+            <template if:true={hasMatches}>
+                <p class="slds-m-bottom_small">Review before creating related records. This warning does not block saving.</p>
+                <ul class="slds-list_dotted">
+                    <template for:each={matches} for:item="m">
+                        <li key={m.recordId}>
+                            <a href={m.url} target="_blank" rel="noopener">{m.name}</a>
+                            ({m.objectType}) — score {m.score}: {m.reason}
+                        </li>
+                    </template>
+                </ul>
+            </template>
+            <template if:true={showEmpty}>
+                <p>No likely duplicates found.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
