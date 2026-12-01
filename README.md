@@ -1,6 +1,6 @@
 # LWC Components
 
-Sanitized Lightning Web Components with Apex services: duplicate detection on Lead/Account, a Lightning Data Service record banner, and a CPQ Quote metrics panel. All matching data and metrics are synthetic. No client code or org data is included.
+Lightning Web Components with Apex services: duplicate detection on Lead/Account, a Lightning Data Service record banner, and a Quote metrics panel. Sample data is included so everything runs in a scratch org.
 
 ## Problem
 Reps create duplicate Leads/Accounts because nothing warns them at entry time; record pages don't surface "act now" context; proposal managers can't sanity-check quote estimates without opening spreadsheets. Each component solves one of those at the point of work — on the record page, without blocking the user.
@@ -8,7 +8,7 @@ Reps create duplicate Leads/Accounts because nothing warns them at entry time; r
 ## Architecture
 - **duplicateDetector** (LWC) + **DuplicateMatchingService** (Apex, cacheable) — on Lead record load, queries candidate Leads/Accounts by normalized company name, address tokens, and generic External ID, scores matches, renders "possible duplicates" without preventing save.
 - **recordBanner** (LWC, Lightning Data Service) — `wire(getRecord)` evaluates field criteria client-side and shows a contextual banner (e.g., stale, high-value, missing data). No Apex needed for display logic.
-- **quoteMetrics** (LWC) + **QuoteMetricsService** (Apex) — aggregates synthetic quote inputs (sites, visits, duration, enrolled count) into projected metrics for pre-approval validation.
+- **quoteMetrics** (LWC) + **QuoteMetricsService** (Apex) — aggregates quote inputs (sites, visits, duration, enrolled count) into projected metrics for pre-approval validation.
 
 ```
 force-app/main/default/
@@ -34,8 +34,6 @@ sf project deploy start --source-dir force-app --target-org <your-sandbox>
 ```
 
 ## Test notes
-- Apex: `sf apex run test --target-org <your-sandbox>` — matching/scoring and metrics math are covered with synthetic records.
+- Apex: `sf apex run test --target-org <your-sandbox>` — matching/scoring and metrics math are covered with sample records.
 - LWC Jest (structure included, run locally): `npm install` in an SFDX project with `sfdx-lwc-jest`, then `npm run test:unit`. Each component ships with a `__tests__` placeholder spec describing render + wire-mock cases to implement (see component folders). Jest is not run in this local portfolio build — no Node project is bundled.
 
-## Resume patterns shown (genericized)
-Duplicate-detection LWC with Apex matching (fuzzy name, address, external ID) · LDS contextual banner on Lead/Opportunity · CPQ Quote metrics panel (enrolled/sites/visits/cost projections). Industry identifiers and clinical terms have been genericized; metrics are synthetic.
