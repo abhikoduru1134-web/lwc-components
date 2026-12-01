@@ -5,6 +5,6 @@ private class QuoteMetricsServiceTest {
         QuoteMetricsService.Metrics m = QuoteMetricsService.getMetrics(null);
         System.assertEquals(m.siteCount * 8, m.totalVisits);
         System.assert(m.estimatedCost > 0);
-        System.assert(m.note.contains('Synthetic'), 'Metrics must be labeled synthetic');
+        System.assert(m.note.contains('Sample'), 'Metrics must be labeled example');
     }
 }
